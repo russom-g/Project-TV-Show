@@ -1,14 +1,7 @@
 //You can edit ALL of the code here
 function setup() {
-  const state = {
-    allEpisodes: getAllEpisodes(),
-    searchTerm: "",
-  };
-
-  document.getElementById("eps-num").innerText = `${getAllEpisodes().length}`;
-
-  makePageForEpisodes(state);
-  eventListening(state);
+  const allEpisodes = getAllEpisodes();
+  makePageForEpisodes(allEpisodes);
 }
 
 function createTvCard(episode) {
@@ -31,32 +24,13 @@ function createTvCard(episode) {
   return card;
 }
 
-function makePageForEpisodes(state) {
+function makePageForEpisodes(episodeList) {
   const rootElem = document.getElementById("root");
   rootElem.innerHTML = "";
 
-  const filteredEpisodes = state.allEpisodes.filter((episode) =>
-    (episode.name.toLowerCase().includes(state.searchTerm.toLowerCase())) ||
-    (episode.summary.toLowerCase().includes(state.searchTerm.toLowerCase())),
-  );
-
-  document.getElementById("displayed-eps-num").innerText = filteredEpisodes.length;
-
-  filteredEpisodes.forEach((episode) => {
+  episodeList.forEach((episode) => {
     rootElem.appendChild(createTvCard(episode));
   });
 }
 
-function eventListening(state) {
-  const searchBox = document.getElementById("search");
-
-  searchBox.addEventListener("input", handleSearchInput);
-
-  function handleSearchInput(event) {
-    state.searchTerm = event.target.value;
-    makePageForEpisodes(state);
-  }
-}
-
 window.onload = setup;
-
