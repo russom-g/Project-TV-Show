@@ -52,6 +52,10 @@ function fetchEpisodes() {
       return response.json();
     })
     .then((episodes) => {
+      if (!Array.isArray(episodes)) {
+        throw new Error("Invalid episodes data");
+      }
+
       sessionStorage.setItem(episodesSource, JSON.stringify(episodes));
       return episodes;
     });
