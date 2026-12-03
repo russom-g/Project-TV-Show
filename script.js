@@ -6,6 +6,8 @@ const searchBox = document.getElementById("search");
 const selectElem = document.getElementById("select");
 const episodesSource = "https://api.tvmaze.com/shows/82/episodes";
 
+const episodesCache = {};
+
 const state = {
   allEpisodes: [],
   searchTerm: "",
@@ -35,12 +37,23 @@ function setup() {
 }
 
 function fetchEpisodes() {
-  return fetch(episodesSource).then(function (response) {
-    if (!response.ok) {
-      throw new Error("Failed to fetch episodes");
-    }
-    return response.json();
-  });
+  const cached = sessionStorage.getItem(episodesSource);
+
+  if (cached) {
+    return Promise.resolve(JSON.parse(cached));
+  }
+
+  return fetch(episodesSource)
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("Failed to fetch episodes");
+      }
+      return response.json();
+    })
+    .then((episodes) => {
+      sessionStorage.setItem(episodesSource, JSON.stringify(episodes));
+      return episodes;
+    });
 }
 
 function createEpisodeCode(episode) {
