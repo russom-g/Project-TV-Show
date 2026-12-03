@@ -87,6 +87,7 @@ function makePageForEpisodes(state) {
     const option = document.createElement("option");
     option.value = createEpisodeCode(episode);
     option.textContent = `${createEpisodeCode(episode)} - ${episode.name}`;
+    selectElem.appendChild(option);
   });
 }
 
