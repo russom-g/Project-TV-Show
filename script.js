@@ -38,9 +38,12 @@ function fetchEpisodes() {
   const cached = sessionStorage.getItem(episodesSource);
 
   if (cached) {
-    return Promise.resolve(JSON.parse(cached));
+    try {
+      return Promise.resolve(JSON.parse(cached));
+    } catch {
+      sessionStorage.removeItem(episodesSource);
+    }
   }
-
   return fetch(episodesSource)
     .then((response) => {
       if (!response.ok) {
