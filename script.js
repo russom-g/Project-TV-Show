@@ -6,8 +6,6 @@ const searchBox = document.getElementById("search");
 const selectElem = document.getElementById("select");
 const episodesSource = "https://api.tvmaze.com/shows/82/episodes";
 
-const episodesCache = {};
-
 const state = {
   allEpisodes: [],
   searchTerm: "",
