@@ -84,7 +84,9 @@ function makePageForEpisodes(state) {
 
   filteredEpisodes.forEach((episode) => {
     rootElem.appendChild(createEpisodeCard(episode));
-    selectElem.innerHTML += `<option value="${createEpisodeCode(episode)}">${createEpisodeCode(episode)} - ${episode.name}</option>`;
+    const option = document.createElement("option");
+    option.value = createEpisodeCode(episode);
+    option.textContent = `${createEpisodeCode(episode)} - ${episode.name}`;
   });
 }
 
