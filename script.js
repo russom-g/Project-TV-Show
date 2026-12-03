@@ -4,6 +4,7 @@ const template = document.getElementById("tv-show-card");
 const rootElem = document.getElementById("root");
 const searchBox = document.getElementById("search");
 const selectElem = document.getElementById("select");
+const episodesSource = "https://api.tvmaze.com/shows/82/episodes";
 
 const state = {
   allEpisodes: [],
@@ -26,13 +27,12 @@ function setup() {
       makePageForEpisodes(state);
       eventListening(state);
     })
-    .catch(function () {
+    .catch(function (error) {
+      console.error(error);
       message.textContent =
         "Sorry, we couldn't load the episodes. Please try again later.";
     });
 }
-
-const episodesSource = "https://api.tvmaze.com/shows/82/episodes";
 
 function fetchEpisodes() {
   return fetch(episodesSource).then(function (response) {
