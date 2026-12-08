@@ -116,10 +116,8 @@ function makePageForEpisodes(state) {
 }
 
 function eventListening(state) {
-  searchBox.value = "";
   searchBox.addEventListener("input", handleSearchInput);
   selectEpisode.addEventListener("change", handleSelect);
-
   function handleSearchInput(event) {
     state.searchTerm = event.target.value;
     makePageForEpisodes(state);
@@ -180,7 +178,10 @@ function handleShowSelect(event) {
 
 function handleEpisodes() {
   document.getElementById("eps-num").textContent = state.allEpisodes.length;
+
   message.textContent = "";
+  searchBox.value = "";
+
   makePageForEpisodes(state);
 }
 
