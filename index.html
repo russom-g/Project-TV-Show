@@ -9,7 +9,7 @@
   </head>
 
   <body>
-    <p id="loading-msg">Loading episodes, please wait...</p>
+    <p id="message">Loading episodes, please wait...</p>
 
     <main>
       <section id="shows-view">
@@ -18,21 +18,21 @@
           Search shows
           <input type="search" id="show-search" placeholder="Search shows" />
         </label>
-        <p id="ahow-content"></p>
+        <p id="ahow-count"></p>
         <div id="shows"></div>
       </section>
 
-      <section id="episodes-view" hidden>
+      <section id="episodes-view">
         <a href="#" id="back-to-shows">← Back to all shows</a>
         <h2 id="show-title"></h2>
 
         <label>
           Select show
-          <select id="Select-select"></select>
+          <select id="select-show"></select>
         </label>
         <br />
         <label>
-          Search 
+          Search
           <input type="search" id="search" name="q" placeholder="Search term" />
         </label>
         <br />
@@ -42,12 +42,12 @@
         </label>
         <div id="ep-number-container">
           <p>
-            Displaying: <span id="displaying-eps-num"></span>/<span>
+            Displaying: <span id="displayed-eps-num"></span>/<span
               id="eps-num"
-            </span>
+            ></span>
           </p>
         </div>
-        <div id="roots"></div>
+        <div id="root"></div>
       </section>
     </main>
 
@@ -56,20 +56,20 @@
       <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>.
     </footer>
 
-   <template id="show-card">
-    <article class="show-card">
-      <h3><button" class="shows-name"></button></h3>
-      <img class="show-image" alt="" />
-      <div class="show-summary"></div>
-      <ul class="show-details">
-        <li class="show-genres"></li>
-        <li class="show-status"></li>
-        <li class="show-ratings"></li>
-        <li class="show-runtime"></li>
-      </ul>
-    </article>
-   </template>
-   
+    <template id="show-card">
+      <article class="show-card">
+        <h3><button type="button" class="shows-name"></button></h3>
+        <img class="show-image" alt="" />
+        <div class="show-summary"></div>
+        <ul class="show-details">
+          <li class="show-genres"></li>
+          <li class="show-status"></li>
+          <li class="show-ratings"></li>
+          <li class="show-runtime"></li>
+        </ul>
+      </article>
+    </template>
+
     <template id="tv-show-card">
       <section>
         <h3>Episode title</h3>
