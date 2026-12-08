@@ -46,6 +46,7 @@ function setup() {
     });
 
   showSelectListening();
+  eventListening(state);
 }
 
 const showSource = "https://api.tvmaze.com/shows";
@@ -181,7 +182,6 @@ function handleEpisodes() {
   document.getElementById("eps-num").textContent = state.allEpisodes.length;
   message.textContent = "";
   makePageForEpisodes(state);
-  eventListening(state);
 }
 
 window.onload = setup;
