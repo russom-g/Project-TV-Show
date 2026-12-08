@@ -56,41 +56,20 @@
       <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>.
     </footer>
 
-   <
+   <template id="show-card">
+    <article class="show-card">
+      <h3><button" class="shows-name"></button></h3>
+      <img class="show-image" alt="" />
+      <div class="show-summary"></div>
+      <ul class="show-details">
+        <li class="show-genres"></li>
+        <li class="show-status"></li>
+        <li class="show-ratings"></li>
+        <li class="show-runtime"></li>
+      </ul>
+    </article>
+   </template>
    
-   
-   
-   
-   
-   
-   
-   
-   
-   
-    <label>
-      Select Show
-      <select id="select-show"></select>
-    </label>
-    <br />
-    <label>
-      Search
-      <input type="search" id="search" name="q" placeholder="Search term" />
-    </label>
-    <br />
-    <label>
-      Select Episode
-      <select id="select-episode"></select>
-    </label>
-    <div id="ep-number-container">
-      <p>
-        Displaying: <span id="displayed-eps-num"></span>/<span
-          id="eps-num"
-        ></span>
-      </p>
-    </div>
-    <p id="message">Loading episodes, please wait...</p>
-    <div id="root"></div>
-
     <template id="tv-show-card">
       <section>
         <h3>Episode title</h3>
@@ -100,8 +79,6 @@
       </section>
     </template>
 
-    <!-- Loads a provided function called getAllEpisodes() which returns all episodes -->
-    <!-- Loads YOUR javascript code -->
     <script src="script.js"></script>
   </body>
 </html>
