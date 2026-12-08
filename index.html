@@ -9,8 +9,7 @@
   </head>
 
   <body>
-    <p id="loading-msg">Loading...</p>
-    <p id="failure-msg"></p>
+    <p id="loading-msg">Loading episodes, please wait...</p>
 
     <main>
       <section id="shows-view">
@@ -29,30 +28,45 @@
 
         <label>
           Select show
-          <select id="show-select"></select>
+          <select id="Select-select"></select>
         </label>
         <br />
         <label>
-          Search episodes
+          Search 
           <input type="search" id="search" name="q" placeholder="Search term" />
         </label>
-        <p id="search-count"></p>
         <br />
         <label>
           Select Episode
-          <select id="episode-select"></select>
+          <select id="select-episode"></select>
         </label>
         <div id="ep-number-container">
           <p>
             Displaying: <span id="displaying-eps-num"></span>/<span>
-            id="eps-num"
+              id="eps-num"
             </span>
           </p>
         </div>
-        <div id="episodes"></div>
+        <div id="roots"></div>
       </section>
     </main>
 
+    <footer>
+      Data from <a href="https://www.tvmaze.com/">TVmaze</a>, licensed under
+      <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>.
+    </footer>
+
+   <
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
     <label>
       Select Show
       <select id="select-show"></select>
@@ -76,10 +90,6 @@
     </div>
     <p id="message">Loading episodes, please wait...</p>
     <div id="root"></div>
-    <footer>
-      Data from <a href="https://www.tvmaze.com/">TVmaze</a>, licensed under
-      <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>.
-    </footer>
 
     <template id="tv-show-card">
       <section>
