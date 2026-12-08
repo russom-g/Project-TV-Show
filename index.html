@@ -22,6 +22,35 @@
         <p id="ahow-content"></p>
         <div id="shows"></div>
       </section>
+
+      <section id="episodes-view" hidden>
+        <a href="#" id="back-to-shows">← Back to all shows</a>
+        <h2 id="show-title"></h2>
+
+        <label>
+          Select show
+          <select id="show-select"></select>
+        </label>
+        <br />
+        <label>
+          Search episodes
+          <input type="search" id="search" name="q" placeholder="Search term" />
+        </label>
+        <p id="search-count"></p>
+        <br />
+        <label>
+          Select Episode
+          <select id="episode-select"></select>
+        </label>
+        <div id="ep-number-container">
+          <p>
+            Displaying: <span id="displaying-eps-num"></span>/<span>
+            id="eps-num"
+            </span>
+          </p>
+        </div>
+        <div id="episodes"></div>
+      </section>
     </main>
 
     <label>
