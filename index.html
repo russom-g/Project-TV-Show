@@ -9,7 +9,7 @@
   </head>
 
   <body>
-    <p id="message">Loading episodes, please wait...</p>
+    <p id="message">Loading shows, please wait...</p>
 
     <main>
       <section id="shows-view">
@@ -18,11 +18,11 @@
           Search shows
           <input type="search" id="show-search" placeholder="Search shows" />
         </label>
-        <p id="ahow-count"></p>
+        <p id="show-count"></p>
         <div id="shows"></div>
       </section>
 
-      <section id="episodes-view">
+      <section id="episodes-view" hidden>
         <a href="#" id="back-to-shows">← Back to all shows</a>
         <h2 id="show-title"></h2>
 
@@ -32,7 +32,7 @@
         </label>
         <br />
         <label>
-          Search
+          Search episodes
           <input type="search" id="search" name="q" placeholder="Search term" />
         </label>
         <br />
