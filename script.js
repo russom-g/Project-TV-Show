@@ -37,7 +37,10 @@ function setup() {
       selectShow.innerHTML = "<option value='shows'>Select a show</option>";
 
       shows.forEach((show) => {
-        selectShow.innerHTML += `<option value='${show.name}'>${show.name}</option>`;
+        const option = document.createElement("option");
+        option.value = show.id;
+        option.textContent = show.name;
+        selectShow.append(option);
       });
     })
     .catch(function () {
