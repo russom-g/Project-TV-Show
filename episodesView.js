@@ -33,7 +33,7 @@ function createEpisodeCard(episode) {
   return card;
 }
 
-export function displayLoadedEpisodes(state) {
+export function renderEpisodes(state) {
   episodesContainer.innerHTML = "";
   episodeSelect.innerHTML =
     "<option value='all-episodes'>All Episodes</option>";
@@ -59,7 +59,7 @@ export function addEpisodeListeners(state) {
   episodeSelect.addEventListener("change", handleSelect);
   function handleSearchInput(event) {
     state.searchTerm = event.target.value;
-    displayLoadedEpisodes(state);
+    renderEpisodes(state);
   }
 
   function handleSelect(event) {
@@ -78,5 +78,5 @@ export function displayLoadedEpisodes() {
   state.searchTerm = "";
   episodeSearchBox.value = "";
 
-  displayLoadedEpisodes(state);
+  renderEpisodes(state);
 }
