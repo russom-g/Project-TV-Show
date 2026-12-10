@@ -2,13 +2,13 @@ import { state } from "./state.js";
 import { message } from "./dom.js";
 import { createEpisodeCode } from "./utils.js";
 
-const template = document.getElementById("tv-show-card");
-const rootElem = document.getElementById("root");
-const searchBox = document.getElementById("search");
-const selectEpisode = document.getElementById("select-episode");
+const episodeTemplate = document.getElementById("episode-card");
+const episodesContainer = document.getElementById("episodes");
+const episodeSearchBox = document.getElementById("search");
+const episodeSelect = document.getElementById("select-episode");
 
 function createEpisodeCard(episode) {
-  const card = template.content.cloneNode(true);
+  const card = episodeTemplate.content.cloneNode(true);
   const episodeCode = createEpisodeCode(episode);
 
   card.querySelector("section").id = episodeCode;
@@ -33,9 +33,9 @@ function createEpisodeCard(episode) {
   return card;
 }
 
-export function makePageForEpisodes(state) {
-  rootElem.innerHTML = "";
-  selectEpisode.innerHTML =
+export function displayLoadedEpisodes(state) {
+  episodesContainer.innerHTML = "";
+  episodeSelect.innerHTML =
     "<option value='all-episodes'>All Episodes</option>";
 
   const term = state.searchTerm.toLowerCase();
@@ -45,21 +45,21 @@ export function makePageForEpisodes(state) {
       (episode.summary ?? "").toLowerCase().includes(term),
   );
 
-  document.getElementById("displayed-eps-num").textContent =
+  document.getElementById("displayed-episode-count").textContent =
     filteredEpisodes.length;
 
   filteredEpisodes.forEach((episode) => {
-    rootElem.appendChild(createEpisodeCard(episode));
-    selectEpisode.innerHTML += `<option value="${createEpisodeCode(episode)}">${createEpisodeCode(episode)} - ${episode.name}</option>`;
+    episodesContainer.appendChild(createEpisodeCard(episode));
+    episodeSelect.innerHTML += `<option value="${createEpisodeCode(episode)}">${createEpisodeCode(episode)} - ${episode.name}</option>`;
   });
 }
 
-export function eventListening(state) {
-  searchBox.addEventListener("input", handleSearchInput);
-  selectEpisode.addEventListener("change", handleSelect);
+export function addEpisodeListeners(state) {
+  episodeSearchBox.addEventListener("input", handleSearchInput);
+  episodeSelect.addEventListener("change", handleSelect);
   function handleSearchInput(event) {
     state.searchTerm = event.target.value;
-    makePageForEpisodes(state);
+    displayLoadedEpisodes(state);
   }
 
   function handleSelect(event) {
@@ -70,12 +70,13 @@ export function eventListening(state) {
   }
 }
 
-export function handleEpisodes() {
-  document.getElementById("eps-num").textContent = state.allEpisodes.length;
+export function displayLoadedEpisodes() {
+  document.getElementById("total-episode-count").textContent =
+    state.allEpisodes.length;
 
   message.textContent = "";
   state.searchTerm = "";
-  searchBox.value = "";
+  episodeSearchBox.value = "";
 
-  makePageForEpisodes(state);
+  displayLoadedEpisodes(state);
 }

@@ -1,2 +1,2 @@
 export const message = document.getElementById("message");
-export const selectShow = document.getElementById("select-show");
+export const showSelect = document.getElementById("select-show");

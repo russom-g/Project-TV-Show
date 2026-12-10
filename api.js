@@ -1,9 +1,9 @@
 import { state } from "./state.js";
 
-const showSource = "https://api.tvmaze.com/shows";
+const showUrl = "https://api.tvmaze.com/shows";
 
 export function fetchShows() {
-  return fetch(showSource).then(function (response) {
+  return fetch(showUrl).then(function (response) {
     if (!response.ok) {
       throw new Error("Failed to fetch shows");
     }
@@ -12,7 +12,7 @@ export function fetchShows() {
 }
 
 export function fetchEpisodes() {
-  return fetch(state.episodeSource).then(function (response) {
+  return fetch(state.episodesUrl).then(function (response) {
     if (!response.ok) {
       throw new Error("Failed to fetch episodes");
     }

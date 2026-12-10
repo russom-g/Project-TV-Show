@@ -1,13 +1,13 @@
 import { state } from "./state.js";
 
 const showTemplate = document.getElementById("show-card");
-const showContainer = document.getElementById("shows");
+const showsContainer = document.getElementById("shows");
 const showCount = document.getElementById("show-count");
 
 function createShowCard(show, onShowClick) {
   const card = showTemplate.content.cloneNode(true);
 
-  const nameButton = card.querySelector(".shows-name");
+  const nameButton = card.querySelector(".show-name");
   nameButton.textContent = show.name;
 
   nameButton.addEventListener("click", function () {
@@ -30,7 +30,7 @@ function createShowCard(show, onShowClick) {
     ? `Runtime: ${show.runtime} min`
     : "Runtime: unknown";
 
-  card.querySelector(".show-ratings").textContent =
+  card.querySelector(".show-rating").textContent =
     `Rating: ${show.rating.average ?? "not rated"}`;
 
   card.querySelector(".show-genres").textContent =
@@ -41,20 +41,20 @@ function createShowCard(show, onShowClick) {
   return card;
 }
 
-export function makePagesForShows(onShowClick) {
-  showContainer.innerHTML = "";
+export function renderShows(onShowClick) {
+  showsContainer.innerHTML = "";
 
   const term = state.showSearchTerm.toLowerCase();
   const filteredShows = state.allShows.filter(
     (show) =>
       show.name.toLowerCase().includes(term) ||
       (show.summary ?? "").toLowerCase().includes(term) ||
-      show.genres.some((genres) => genres.toLowerCase().includes(term)),
+      show.genres.some((genre) => genre.toLowerCase().includes(term)),
   );
 
   showCount.textContent = `Showing ${filteredShows.length} of ${state.allShows.length} shows`;
 
   filteredShows.forEach((show) => {
-    showContainer.appendChild(createShowCard(show, onShowClick));
+    showsContainer.appendChild(createShowCard(show, onShowClick));
   });
 }

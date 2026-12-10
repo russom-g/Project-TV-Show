@@ -1,8 +1,8 @@
 import { state } from "./state.js";
-import { message, selectShow } from "./dom.js";
+import { message, showSelect } from "./dom.js";
 import { fetchShows, fetchEpisodes } from "./api.js";
-import { makePagesForShows } from "./showsView.js";
-import { eventListening, handleEpisodes } from "./episodesView.js";
+import { renderShows } from "./showsView.js";
+import { addEpisodeListeners, displayLoadedEpisodes } from "./episodesView.js";
 
 const showsView = document.getElementById("shows-view");
 const episodesView = document.getElementById("episodes-view");
@@ -15,7 +15,7 @@ function setup() {
 
   fetchShows()
     .then(function (shows) {
-      function compare(a, b) {
+      function compareByName(a, b) {
         if (a.name.toUpperCase() < b.name.toUpperCase()) {
           return -1;
         }
@@ -24,20 +24,20 @@ function setup() {
         }
         return 0;
       }
-      shows.sort(compare);
+      shows.sort(compareByName);
 
       state.allShows = shows;
-      makePagesForShows(loadEpisodesForShow);
+      renderShows(loadEpisodesForShow);
 
       message.textContent = "";
 
-      selectShow.innerHTML = "<option value='shows'>Select a show</option>";
+      showSelect.innerHTML = "<option value='shows'>Select a show</option>";
 
       shows.forEach((show) => {
         const option = document.createElement("option");
         option.value = show.id;
         option.textContent = show.name;
-        selectShow.append(option);
+        showSelect.append(option);
       });
     })
     .catch(function () {
@@ -45,21 +45,21 @@ function setup() {
         "Sorry, we couldn't load the shows. Please try again later.";
     });
 
-  showSelectListening();
-  eventListening(state);
+  addShowSelectListener();
+  displayLoadedEpisodes(state);
   backLink.addEventListener("click", function (event) {
     event.preventDefault();
-    showShowsView();
+    displayShowsView();
   });
 
   showSearchBox.addEventListener("input", function (event) {
     state.showSearchTerm = event.target.value;
-    makePagesForShows(loadEpisodesForShow);
+    renderShows(loadEpisodesForShow);
   });
 }
 
-function showSelectListening() {
-  selectShow.addEventListener("change", handleShowSelect);
+function addShowSelectListener() {
+  showSelect.addEventListener("change", handleShowSelect);
 }
 
 function handleShowSelect(event) {
@@ -72,25 +72,25 @@ function loadEpisodesForShow(showId) {
   );
 
   if (!selectedShow) {
-    showShowsView();
+    displayShowsView();
     return;
   }
 
-  showEpisodesView(selectedShow);
+  displayEpisodesView(selectedShow);
   message.textContent = "Loading episodes, Please wait...";
 
   if (showId in localStorage) {
     state.allEpisodes = JSON.parse(localStorage.getItem(showId));
-    handleEpisodes();
+    displayLoadedEpisodes();
     return;
   }
 
-  state.episodeSource = `https://api.tvmaze.com/shows/${showId}/episodes`;
+  state.episodesUrl = `https://api.tvmaze.com/shows/${showId}/episodes`;
 
   fetchEpisodes()
     .then(function (episodes) {
       state.allEpisodes = episodes;
-      handleEpisodes();
+      displayLoadedEpisodes();
       localStorage[showId] = JSON.stringify(state.allEpisodes);
     })
     .catch(function () {
@@ -99,16 +99,16 @@ function loadEpisodesForShow(showId) {
     });
 }
 
-function showShowsView() {
+function displayShowsView() {
   showsView.hidden = false;
   episodesView.hidden = true;
 }
 
-function showEpisodesView(show) {
+function displayEpisodesView(show) {
   showsView.hidden = true;
   episodesView.hidden = false;
   showTitle.textContent = show.name;
-  selectShow.value = String(show.id);
+  showSelect.value = String(show.id);
   window.scrollTo(0, 0);
 }
 

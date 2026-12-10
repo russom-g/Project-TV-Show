@@ -1,7 +1,7 @@
 export const state = {
   allShows: [],
   allEpisodes: [],
-  searchTerm: "",
+  episodeSearchTerm: "",
   showSearchTerm: "",
-  episodeSource: "",
+  episodesUrl: "",
 };
