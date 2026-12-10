@@ -46,7 +46,7 @@ function setup() {
     });
 
   addShowSelectListener();
-  displayLoadedEpisodes(state);
+  addEpisodeListeners(state);
   backLink.addEventListener("click", function (event) {
     event.preventDefault();
     displayShowsView();
