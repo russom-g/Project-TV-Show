@@ -38,6 +38,12 @@ function createShowCard(show, onShowClick) {
       ? `Genres: ${show.genres.join(", ")}`
       : "Genres: none listed";
 
+  const link = card.querySelector(".show-link");
+  link.href = show.url;
+  link.textContent = "View on TVmaze";
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+
   return card;
 }
 
