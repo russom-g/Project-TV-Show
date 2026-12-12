@@ -27,7 +27,7 @@ function createEpisodeCard(episode) {
 
   const link = card.querySelector("a");
   link.href = episode.url;
-  link.textContent = "View on TVMaze";
+  link.textContent = "View on TVmaze";
   link.target = "_blank";
   link.rel = "noopener noreferrer";
 
