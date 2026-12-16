@@ -43,3 +43,9 @@ p {
   border-radius: 6px;
   background: white;
 }
+
+footer {
+  text-align: centre;
+  padding: 1rem;
+  font-size: 0.9rem;
+}

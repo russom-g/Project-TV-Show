@@ -122,17 +122,7 @@ function createEpisodeCard(episode) {
   return episodeCard;
 }
 
-function updateCount(list) {
-  const countElement = document.getElementById("search-count");
 
-  // If search box is empty → show total episodes
-  if (state.searchTerm.trim() === "") {
-    countElement.textContent = `Total episodes: ${state.episodes.length}`;
-    return;
-  }
-
-  // If typing → show matching episodes
-  countElement.textContent = `Matching episodes: ${list.length}`;
 }
 
 function renderEpisodes(list) {
