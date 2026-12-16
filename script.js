@@ -3,9 +3,6 @@
 const template = document.getElementById("tv-show-card");
 const rootElem = document.getElementById("root");
 const searchBox = document.getElementById("search");
-const selectShow = document.getElementById("select-show");
-const selectEpisode = document.getElementById("select-episode");
-const message = document.getElementById("message");
 
 const state = {
   allShows: [],
@@ -40,7 +37,8 @@ function setup() {
         selectShow.innerHTML += `<option value='${show.name}'>${show.name}</option>`;
       });
     })
-    .catch(function () {
+    .catch(function (error) {
+      console.error(error);
       message.textContent =
         "Sorry, we couldn't load the shows. Please try again later.";
     });
@@ -48,24 +46,23 @@ function setup() {
   showSelectListening();
 }
 
-const showSource = "https://api.tvmaze.com/shows";
-
-function fetchShows() {
-  return fetch(showSource).then(function (response) {
-    if (!response.ok) {
-      throw new Error("Failed to fetch shows");
     }
-    return response.json();
-  });
-}
+  }
+  return fetch(episodesSource)
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("Failed to fetch episodes");
+      }
+      return response.json();
+    })
+    .then((episodes) => {
+      if (!Array.isArray(episodes)) {
+        throw new Error("Invalid episodes data");
+      }
 
-function fetchEpisodes() {
-  return fetch(state.episodeSource).then(function (response) {
-    if (!response.ok) {
-      throw new Error("Failed to fetch episodes");
-    }
-    return response.json();
-  });
+      sessionStorage.setItem(episodesSource, JSON.stringify(episodes));
+      return episodes;
+    });
 }
 
 function createEpisodeCode(episode) {
@@ -110,8 +107,7 @@ function makePageForEpisodes(state) {
 
   filteredEpisodes.forEach((episode) => {
     rootElem.appendChild(createEpisodeCard(episode));
-    selectEpisode.innerHTML += `<option value="${createEpisodeCode(episode)}">${createEpisodeCode(episode)} - ${episode.name}</option>`;
-  });
+
 }
 
 function eventListening(state) {
